@@ -1,0 +1,43 @@
+# Copy to terraform.tfvars. The parent allocation (root_cidr) defaults to 10.0.0.0/8;
+# all Federated Blocks and FLDs are allocated next-available beneath it.
+
+# Each entry reserves a future provider address block, not a subnet. Subnets are
+# discovered after the provider block exists and the FLD becomes a delegation.
+# Requests of different sizes in the same environment can overlap: review their
+# proposed addresses and apply them separately.
+network_requests = {
+  "aws-prod-vpc" = {
+    environment = "aws"
+    cidr        = 20
+    comment     = "Production VPC (eu-west-1)"
+  }
+  "aws-dev-vpc" = {
+    environment = "aws"
+    cidr        = 22
+  }
+  "azure-hub-vnet" = {
+    environment = "azure"
+    cidr        = 21
+  }
+}
+
+# Set to true to create on-prem IPAM objects. Disabling it removes those objects.
+# Each site block and its subnets receive a Site tag matching the site name.
+onprem_enabled = false
+onprem_sites = [
+  "Birmingham",
+  "Bristol",
+  "Cardiff",
+  "Edinburgh",
+  "Glasgow",
+  "Leeds",
+  "Liverpool",
+  "London",
+  "Manchester",
+  "Newcastle",
+]
+onprem_subnets = {
+  "Client WiFi" = { cidr = 24 }
+  "Management"  = { cidr = 24 }
+  "Guest"       = { cidr = 24 }
+}
